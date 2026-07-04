@@ -126,7 +126,7 @@ Actúa como controlador principal de la infraestructura existente.
 
 #### DC02
 
-Será incorporado como controlador de dominio adicional.
+Fue incorporado como controlador de dominio adicional del dominio gabriel.local.
 
 Su función será proporcionar redundancia, replicación y continuidad operativa ante la indisponibilidad de DC01.
 
@@ -146,10 +146,10 @@ Todos los servidores críticos utilizan direccionamiento IP estático.
 
 #### Infrastructure Hosts
 
-| Hostname     | IP Address    | Estado      |
-| ------------ | ------------- | ----------- |
-| gabriel-dc01 | 192.168.10.10 | Existente   |
-| DC02         | 192.168.10.20 | Planificado |
+| Hostname     | IP Address    | Estado    | Rol                          |
+| ------------ | ------------- | --------- | ---------------------------- |
+| GABRIEL-DC01 | 192.168.10.10 | Operativo | Domain Controller            |
+| GABRIEL-DC02 | 192.168.10.20 | Operativo | Additional Domain Controller |
 
 #### Justificación
 
@@ -185,13 +185,6 @@ Antes de incorporar un nuevo Domain Controller se realizará una evaluación del
 * Confirmar la disponibilidad de Active Directory.
 * Detectar posibles errores antes de introducir replicación.
 
-#### Herramientas Utilizadas
-
-```powershell
-dcdiag /v
-dcdiag /test:dns /v
-```
-
 ---
 
 ### Validaciones Ejecutadas
@@ -223,3 +216,102 @@ Se identificaron advertencias relacionadas con configuraciones de seguridad LDAP
 La infraestructura existente se encuentra operativa y apta para continuar con la incorporación de un segundo Domain Controller.
 
 
+---
+
+### Fase 2 - Incorporación de un Domain Controller Adicional
+
+Con la infraestructura inicial validada, se procedió a incorporar un segundo controlador de dominio al bosque existente con el objetivo de eliminar el Single Point of Failure (SPoF) y proporcionar redundancia para los servicios de identidad.
+
+![01-dc02-domain-properties](assets/01-dc02-domain-properties.png)
+
+#### Actividades Realizadas
+
+* Creación de una segunda máquina virtual con Windows Server 2022.
+* Configuración del hostname `GABRIEL-DC02`.
+* Configuración de direccionamiento IP estático (`192.168.10.20`).
+* Configuración del servicio DNS apuntando inicialmente al controlador de dominio existente.
+* Instalación del rol **Active Directory Domain Services (AD DS)**.
+* Promoción del servidor como controlador de dominio adicional del dominio `gabriel.local`.
+* Replicación inicial de la base de datos de Active Directory.
+
+---
+
+## Validación de la Infraestructura
+
+Una vez finalizada la promoción de `GABRIEL-DC02`, se realizaron diferentes verificaciones para confirmar el correcto funcionamiento de la infraestructura de Active Directory.
+
+### Verificación de Replicación
+
+Se comprobó el estado de la replicación entre ambos Domain Controllers mediante la herramienta nativa de Active Directory.
+
+```powershell
+repadmin /showrepl
+```
+
+### Resultado
+
+La replicación entre `GABRIEL-DC01` y `GABRIEL-DC02` finalizó correctamente en todas las particiones del directorio.
+
+Estado observado:
+
+* Successful
+
+---
+
+### Verificación del Estado del Controlador de Dominio
+
+Se ejecutó nuevamente la herramienta de diagnóstico de Active Directory.
+
+```powershell
+dcdiag
+```
+
+### Resultado
+
+Se verificó correctamente el funcionamiento de los componentes principales del controlador de dominio.
+
+| Validación     | Resultado |
+| -------------- | --------- |
+| Advertising    | Passed    |
+| SysVolCheck    | Passed    |
+| NetLogons      | Passed    |
+| Services       | Passed    |
+| Replications   | Passed    |
+| MachineAccount | Passed    |
+| RidManager     | Passed    |
+
+### Observaciones
+
+Durante la validación se detectó una advertencia temporal asociada a eventos recientes de DFS Replication posteriores a la promoción del controlador de dominio.
+
+No se identificaron problemas que afectaran la replicación, la disponibilidad de SYSVOL o el funcionamiento general de Active Directory.
+
+---
+
+### Validación de Alta Disponibilidad
+
+Como prueba funcional de la nueva arquitectura, se apagó completamente el controlador de dominio principal (`GABRIEL-DC01`) para verificar la continuidad operativa de los servicios.
+
+Posteriormente se ejecutaron las siguientes consultas desde `GABRIEL-DC02`.
+
+```powershell
+Get-ADDomainController -Filter *
+
+Get-ADUser Administrator
+```
+
+### Resultado
+
+`GABRIEL-DC02` continuó proporcionando correctamente los servicios de autenticación y directorio, confirmando que la infraestructura puede operar aun cuando uno de los controladores de dominio no se encuentra disponible.
+
+---
+
+## Conclusión
+
+La infraestructura evolucionó exitosamente desde un modelo basado en un único Domain Controller hacia una arquitectura con múltiples controladores de dominio.
+
+La incorporación de `GABRIEL-DC02` permitió implementar replicación de Active Directory, redundancia para los servicios críticos de identidad y eliminar el Single Point of Failure (SPoF) presente en la infraestructura inicial.
+
+Las validaciones realizadas confirmaron el correcto funcionamiento de la replicación entre controladores de dominio y demostraron que el entorno mantiene la disponibilidad de los servicios incluso ante la indisponibilidad de uno de los servidores.
+
+Con esta implementación finalizada, la infraestructura queda preparada para avanzar hacia escenarios más avanzados de administración, replicación, diseño lógico y seguridad de Active Directory.
