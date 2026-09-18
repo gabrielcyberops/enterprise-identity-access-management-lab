@@ -1,6 +1,6 @@
 # Module 01 - Multi Domain Controller Infrastructure
 
-## Objetivo
+## Objetivo del módulo
 
 Implementar una infraestructura Active Directory con múltiples Domain Controllers para reducir el riesgo asociado a un Single Point of Failure (SPoF), mejorar la disponibilidad de los servicios de identidad y establecer una base sólida para futuras capacidades de administración, auditoría y hardening.
 
@@ -220,9 +220,9 @@ La infraestructura existente se encuentra operativa y apta para continuar con la
 
 ### Fase 2 - Incorporación de un Domain Controller Adicional
 
+## Objetivo de la Fase
 Con la infraestructura inicial validada, se procedió a incorporar un segundo controlador de dominio al bosque existente con el objetivo de eliminar el Single Point of Failure (SPoF) y proporcionar redundancia para los servicios de identidad.
 
-![01-dc02-domain-properties](assets/01-dc02-domain-properties.png)
 
 #### Actividades Realizadas
 
@@ -247,6 +247,9 @@ Se comprobó el estado de la replicación entre ambos Domain Controllers mediant
 ```powershell
 repadmin /showrepl
 ```
+
+### Evidencias
+![01-dc02-domain-properties](assets/01-dc02-domain-properties.png)
 
 ### Resultado
 

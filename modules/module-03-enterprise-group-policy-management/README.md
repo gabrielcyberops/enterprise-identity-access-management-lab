@@ -1,6 +1,6 @@
 # Module 03 - Enterprise Group Policy Management
 
-## Objetivo
+## Objetivo del módulo
 
 Diseñar, implementar y administrar una infraestructura de Group Policy orientada a entornos empresariales, aplicando una línea base de configuración y seguridad sobre Active Directory mediante Group Policy Objects (GPO).
 
@@ -9,7 +9,7 @@ El objetivo de este módulo es comprender cómo las organizaciones utilizan Grou
 Durante este módulo se implementarán políticas corporativas, se validará su procesamiento sobre equipos cliente y se estudiarán las herramientas utilizadas para administrar, filtrar y verificar la aplicación de las GPO.
 
 ---
-## Problema de Negocio
+## Business Context
 
 La infraestructura ya dispone de múltiples Controladores de Dominio, servicios de DNS redundantes y una topología Multi-Site preparada para escenarios de crecimiento.
 
@@ -54,7 +54,7 @@ Al finalizar este módulo la infraestructura deberá ser capaz de:
 
 # Fase 1 - Enterprise Organizational Design
 
-## Objetivo
+## Objetivo de la Fase
 
 Diseñar una estructura de Organizational Units (OU) que permita administrar usuarios, equipos, servidores y cuentas administrativas de forma organizada, facilitando la aplicación de Group Policy y el crecimiento de la infraestructura.
 
@@ -64,7 +64,7 @@ Antes de implementar políticas de grupo fue necesario reorganizar Active Direct
 
 ## Implementación 01 - Organizational Unit Design
 
-### Objetivo
+### Objetivo de la implementación
 
 Las Organizational Units (OU) permiten organizar los objetos de Active Directory de forma lógica y representan el principal punto de aplicación de Group Policy.
 
@@ -98,7 +98,7 @@ La OU `Domain Controllers` se mantuvo sin modificaciones siguiendo las recomenda
 
 ---
 
-### Cambios realizados
+### Configuración aplicada
 
 Durante la reorganización de Active Directory se realizaron las siguientes tareas:
 
@@ -125,7 +125,7 @@ Se verificó que la nueva estructura organizacional estuviera correctamente crea
 
 ---
 
-### Resultado
+### Resultado obtenido
 
 La infraestructura quedó preparada para administrar Group Policy de forma organizada, permitiendo aplicar políticas específicas según el tipo de objeto administrado y estableciendo una base sólida para las siguientes fases del módulo.
 
@@ -133,7 +133,7 @@ La infraestructura quedó preparada para administrar Group Policy de forma organ
 
 # Fase 2 - Group Policy Fundamentals
 
-## Objetivo
+## Objetivo de la Fase
 
 Comprender el funcionamiento de Group Policy dentro de Active Directory mediante la creación de la primera Group Policy Object (GPO), su vinculación a una Organizational Unit y la validación de su procesamiento sobre un equipo cliente unido al dominio.
 
@@ -143,7 +143,7 @@ Antes de implementar políticas de seguridad específicas fue necesario verifica
 
 ## Implementación 01 - Corporate Baseline GPO
 
-### Objetivo
+### Objetivo de la implementación
 
 Una Group Policy Object (GPO) permite administrar de forma centralizada la configuración de usuarios y equipos dentro de un dominio de Active Directory.
 
@@ -223,7 +223,7 @@ La implementación fue validada utilizando herramientas nativas de Windows.
 
 ---
 
-### Resultado
+### Resultado obtenido
 
 La infraestructura de Group Policy quedó validada correctamente.
 
@@ -235,7 +235,7 @@ Esta implementación confirmó el correcto funcionamiento del procesamiento de G
 
 # Fase 3 - Enterprise Security Baseline
 
-## Objetivo
+## Objetivo de la Fase
 
 Implementar una línea base de seguridad para el dominio mediante políticas orientadas a fortalecer el proceso de autenticación y proteger las estaciones de trabajo administradas por Active Directory.
 
@@ -247,7 +247,7 @@ Las configuraciones seleccionadas representan una línea base de seguridad inici
 
 ## Implementación 01 - Domain Password Policy
 
-### Objetivo
+### Objetivo de la implementación
 
 La Domain Password Policy define los requisitos mínimos que deben cumplir las contraseñas de los usuarios del dominio.
 
@@ -308,7 +308,7 @@ También se verificó que la infraestructura de Active Directory replicara corre
 
 ---
 
-### Resultado
+### Resultado obtenido
 
 El dominio dispone ahora de una política de contraseñas común para todas las cuentas administradas por Active Directory.
 
@@ -318,7 +318,7 @@ Esta implementación establece una línea base de autenticación sobre la que se
 
 ## Implementación 02 - Account Lockout Policy
 
-### Objetivo
+### Objetivo de la implementación
 Objetivo limitar la cantidad de intentos de autenticación permitidos antes de bloquear temporalmente una cuenta, reduciendo la posibilidad de que un atacante adivine una contraseña mediante intentos repetitivos.
 
 La Account Lockout Policy define el comportamiento que debe seguir Active Directory cuando un usuario introduce una contraseña incorrecta varias veces de forma consecutiva.
@@ -377,7 +377,7 @@ También se verificó que la infraestructura replicara correctamente la configur
 
 ---
 
-### Resultado
+### Resultado obtenido
 
 El dominio dispone ahora de una política de bloqueo de cuentas que complementa la Domain Password Policy implementada anteriormente.
 
@@ -385,7 +385,7 @@ Con esta configuración se limita la cantidad de intentos consecutivos de autent
 
 ## Implementación 03 - Windows Defender
 
-### Objetivo
+### Objetivo de la implementación
 
 El objetivo de esta implementación es establecer una capa base de protección sobre el equipo usando Microsoft Defender Antivirus,verificando y configurando la protección necesaria para reducir la exposicion frente a malware y otras amenazas que puedan comprometer el sistema.
 
@@ -466,7 +466,7 @@ Resultado de `gpresult /r /scope computer` mostrando la aplicación de las GPO *
 
 ---
 
-### Resultado
+### Resultado obtenido
 
 Se implementó la primera línea base de seguridad para Microsoft Defender Antivirus mediante Group Policy.
 
@@ -590,7 +590,7 @@ También se verificó el funcionamiento de Microsoft Defender mediante el regist
 
 ---
 
-### Resultado
+### Resultado obtenido
 
 Microsoft Defender quedó configurado para continuar recibiendo actualizaciones de inteligencia de seguridad incluso cuando las estaciones de trabajo funcionan con batería.
 
@@ -637,7 +637,7 @@ Se verificó además que la GPO permaneciera aplicada correctamente mediante las
 
 ---
 
-#### Resultado
+#### Resultado obtenido
 
 Las estaciones de trabajo del dominio cuentan ahora con una configuración centralizada para la ejecución de análisis programados mediante Microsoft Defender Antivirus.
 
@@ -864,7 +864,7 @@ Las comprobaciones confirmaron que la GPO **BL-Workstation-Security** continúa 
 
 ---
 
-### Resultado
+### Resultado obtenido
 
 Se implementó una línea base de administración de Windows Update para las estaciones de trabajo del dominio.
 
@@ -1155,7 +1155,7 @@ Como configuración de demostración se habilitó la política **Prohibit access
 Configuración de Security Filtering en la GPO BL-IT-Desktop
 ![07-security-filtering-gg-it](assets/07-security-filtering-gg-it.png)
 
-### Resultado
+### Resultado obtenido
 
 La implementación permite controlar de forma específica qué usuarios procesan una Group Policy Object mediante **Security Filtering**. En este caso, la GPO **BL-IT-Desktop** queda limitada a los miembros del grupo **GG-IT**, demostrando cómo restringir la aplicación de una política según la pertenencia a un grupo de seguridad.
 
@@ -1188,7 +1188,7 @@ AND ProductType = "1"
 
 ---
 
-### Resultado
+### Resultado obtenido
 
 La implementación permite realizar una aplicación más precisa de las Group Policy Objects, demostrando el uso de WMI Filtering para controlar el alcance de las políticas según las características del sistema operativo y evitando que configuraciones destinadas a estaciones de trabajo afecten a otros equipos de la infraestructura.
 

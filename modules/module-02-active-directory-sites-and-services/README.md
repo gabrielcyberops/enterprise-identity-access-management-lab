@@ -1,6 +1,6 @@
 # Module 02 - Active Directory Sites & Services
 
-## Objetivo
+## Objetivo del módulo
 
 Diseñar una topología lógica de Active Directory orientada a múltiples Sites para optimizar la replicación entre Controladores de Dominio distribuidos geográficamente.
 
@@ -8,7 +8,7 @@ El objetivo de este módulo es comprender cómo Active Directory administra la r
 
 ---
 
-## Problema de Negocio
+## Business Context
 
 La organización ha iniciado un proceso de expansión incorporando una nueva sede operativa.
 
