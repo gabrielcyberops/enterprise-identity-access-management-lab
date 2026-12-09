@@ -43,7 +43,7 @@ Antes de realizar modificaciones sobre la arquitectura, se efectuará una valida
 
 ## Architecture & Design
 
-### Business Context
+### Contexto del módulo
 
 La organización simulada para este laboratorio representa una empresa mediana con múltiples áreas operativas que requieren una administración centralizada de identidades, autenticación y control de acceso a recursos corporativos.
 

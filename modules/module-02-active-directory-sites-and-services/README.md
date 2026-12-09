@@ -8,7 +8,7 @@ El objetivo de este módulo es comprender cómo Active Directory administra la r
 
 ---
 
-## Business Context
+## Contexto del módulo
 
 La organización ha iniciado un proceso de expansión incorporando una nueva sede operativa.
 

@@ -9,7 +9,7 @@ El objetivo de este módulo es comprender cómo las organizaciones utilizan Grou
 Durante este módulo se implementarán políticas corporativas, se validará su procesamiento sobre equipos cliente y se estudiarán las herramientas utilizadas para administrar, filtrar y verificar la aplicación de las GPO.
 
 ---
-## Business Context
+## Contexto del módulo
 
 La infraestructura ya dispone de múltiples Controladores de Dominio, servicios de DNS redundantes y una topología Multi-Site preparada para escenarios de crecimiento.
 

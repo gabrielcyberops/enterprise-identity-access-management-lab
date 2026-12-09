@@ -8,7 +8,7 @@ Durante este módulo se analizará el propósito de cada rol, los escenarios en 
 
 ---
 
-## Business Context
+## Contexto del módulo
 
 Active Directory funciona bajo un modelo de replicación **Multi-Master**, donde la mayoría de las operaciones pueden ejecutarse desde cualquier Domain Controller. Sin embargo, determinadas tareas críticas requieren un único responsable para evitar conflictos y garantizar la integridad de la información.
 
